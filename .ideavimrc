@@ -1,0 +1,61 @@
+"" Source your .vimrc
+"source ~/.vimrc
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=16
+set relativenumber
+set number
+set which-key
+" Do incremental searching.
+set incsearch
+set visualbell t_vb=
+autocmd GUIEnter * set visualbell t_vb=
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+"sethandler <C-C> n-v:ide i:vim
+
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
+
+"" Map <leader>d to start debug
+"map <leader>d <Action>(Debug)
+nnoremap <SPACE> <Nop>
+vnoremap <SPACE> <Nop>
+
+let  mapleader ="\<Space>"
+
+"IDE formats f
+map <leader>fr <Action>(RenameElement)
+map <leader>fc <Action>(ReformatCode)
+map <leader>fs <Action>(EditorSortLines) "SortLines plugin
+
+"IDE Go-to g
+map <leader>gs <Action>(GotoSuperMethod)
+map <leader>gs <Action>(GotoSuperMethod)
+map <leader>gu <Action>(FindUsages)
+
+map <leader>j <Action>(GotoNextError)
+map <leader>k <Action>(GotoPreviousError)
+
+"IDE paste
+map <leader>pm <Action>(PasteMultiple)
+
+"Rider UI actions
+
+map <leader>ua <Action>(ShowIntentionActions)
+map <leader>ug <Action>(ShowIntentionsGroup)
+map <leader>uh <Action>(HideActiveWindow)
+nnoremap <leader>jc :call JumpAndFind(input("Line number: "))<CR>
+
+"" Map \b to toggle the breakpoint on the current line
+"map \b <Action>(ToggleLineBreakpoint)
+
+
+command! -nargs=1 JumpAndFind call JumpAndFind(<f-args>)
+
+function! JumpAndFind(line)
+    execute a:line
+    execute 'normal! f)'
+endfunction
